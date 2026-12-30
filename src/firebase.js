@@ -1,24 +1,14 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { initializeApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
 
-// Inserisci qui le chiavi del tuo progetto Firebase Console
-// (Impostazioni progetto -> Le tue app -> Web App)
-export const firebaseConfig = {
-  apiKey: "INSERISCI_LA_TUA_API_KEY",
-  authDomain: "INSERISCI_IL_TUO_AUTH_DOMAIN",
-  projectId: "INSERISCI_IL_TUO_PROJECT_ID",
-  storageBucket: "INSERISCI_IL_TUO_STORAGE_BUCKET",
-  messagingSenderId: "INSERISCI_IL_TUO_MESSAGING_SENDER_ID",
-  appId: "INSERISCI_IL_TUO_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyDmMaFJmJZh1hDgRtQ97klFp3-NMytVsiI",
+  authDomain: "hospital-vital-core.firebaseapp.com",
+  projectId: "hospital-vital-core",
+  storageBucket: "hospital-vital-core.firebasestorage.app",
+  messagingSenderId: "329425287343",
+  appId: "1:329425287343:web:5ec280c7c4074cc83dbc5a"
 };
 
-export const isFirebaseConfigured =
-  firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("INSERISCI_");
-
-let db = null;
-if (isFirebaseConfigured) {
-  const app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
-}
-
-export { db };
+const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app);
