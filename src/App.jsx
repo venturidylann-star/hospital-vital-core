@@ -285,7 +285,7 @@ export default function App() {
 
   useEffect(() => {
     if (!selectedDeptId) return;
-    if (db) { (isFirebaseConfigured && db) {
+    if (db) {
       const ref = doc(db, 'vitalcore_departments', selectedDeptId);
       const unsub = onSnapshot(ref, (snap) => {
         if (snap.exists()) {
@@ -305,7 +305,7 @@ export default function App() {
   const persistData = async (nextData) => {
     setDeptData(nextData);
     saveLocalData(selectedDeptId, nextData);
-    if (db) { (isFirebaseConfigured && db && selectedDeptId) {
+    if (db) {
       try {
         await setDoc(doc(db, 'vitalcore_departments', selectedDeptId), nextData);
       } catch (e) {
@@ -481,7 +481,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-2 text-[11px] px-3 py-1 rounded-full bg-white/5 border border-white/10 text-stone-300">
               <Cloud className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{isFirebaseConfigured ? 'Live Cloud' : 'Locale'}</span>
+              <span>Live Cloud</span>
             </div>
           </div>
         </header>
