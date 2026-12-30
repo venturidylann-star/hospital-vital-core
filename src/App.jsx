@@ -6,7 +6,7 @@ import {
   ArrowDown, ExternalLink, Send, Clock, CheckCircle2, Cloud
 } from 'lucide-react';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from './firebase';
+import { db } from './firebase';
 
 const SOCIAL_LINKS = [
   { label: 'Discord Vital Core', url: 'https://discord.gg/VcdA4DVUQ4', tag: 'Hospital' },
