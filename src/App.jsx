@@ -285,7 +285,7 @@ export default function App() {
 
   useEffect(() => {
     if (!selectedDeptId) return;
-    if (isFirebaseConfigured && db) {
+    if (db) { (isFirebaseConfigured && db) {
       const ref = doc(db, 'vitalcore_departments', selectedDeptId);
       const unsub = onSnapshot(ref, (snap) => {
         if (snap.exists()) {
@@ -305,7 +305,7 @@ export default function App() {
   const persistData = async (nextData) => {
     setDeptData(nextData);
     saveLocalData(selectedDeptId, nextData);
-    if (isFirebaseConfigured && db && selectedDeptId) {
+    if (db) { (isFirebaseConfigured && db && selectedDeptId) {
       try {
         await setDoc(doc(db, 'vitalcore_departments', selectedDeptId), nextData);
       } catch (e) {
